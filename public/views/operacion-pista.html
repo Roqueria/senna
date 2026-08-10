@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operación de Pista</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div id="navbar-dinamica"></div>
+
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1>
+                Operación de Pista
+            </h1>
+
+            <a href="dashboard-empleado.html" class="btn btn-outline-dark">
+                Volver
+            </a>
+
+        </div>
+
+        <!-- AGENDA -->
+
+        <div class="card shadow border-0 mb-5">
+
+            <div class="card-header bg-danger text-white">
+
+                <h4 class="mb-0">
+                    Agenda del Día
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover">
+
+                    <thead>
+
+                        <tr>
+                            <th>Hora</th>
+                            <th>Cliente</th>
+                            <th>Kart</th>
+                            <th>Estado</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>15:00</td>
+                            <td>Juan Pérez</td>
+                            <td>Kart 3</td>
+                            <td>
+                                <span class="badge bg-success">
+                                    Confirmada
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>16:00</td>
+                            <td>Ana Gómez</td>
+                            <td>Kart 5</td>
+                            <td>
+                                <span class="badge bg-success">
+                                    Confirmada
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>17:00</td>
+                            <td>Carlos Ruiz</td>
+                            <td>Kart 1</td>
+                            <td>
+                                <span class="badge bg-warning text-dark">
+                                    Pendiente
+                                </span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- KARTINGS -->
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-dark text-white">
+
+                <h4 class="mb-0">
+                    Estado de Kartings
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Kart</th>
+                            <th>Estado</th>
+                            <th>Próxima Reserva</th>
+                            <th></th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Kart 1</td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    Disponible
+                                </span>
+                            </td>
+
+                            <td>17:00</td>
+
+                            <td>
+                                <a href="./kart-detalle-empleado.html" class="btn btn-danger btn-sm">
+                                    Ver detalle
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Kart 3</td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    En pista
+                                </span>
+                            </td>
+
+                            <td>18:00</td>
+
+                            <td>
+                                <a href="./kart-detalle-empleado.html" class="btn btn-danger btn-sm">
+                                    Ver detalle
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Kart 7</td>
+
+                            <td>
+                                <span class="badge bg-warning text-dark">
+                                    Mantenimiento
+                                </span>
+                            </td>
+
+                            <td>-</td>
+
+                            <td>
+                                <a href="./kart-detalle-empleado.html" class="btn btn-danger btn-sm">
+                                    Ver detalle
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Kart 10</td>
+
+                            <td>
+                                <span class="badge bg-danger">
+                                    Fuera de Servicio
+                                </span>
+                            </td>
+
+                            <td>-</td>
+
+                            <td>
+                                <a href="./kart-detalle-empleado.html" class="btn btn-danger btn-sm">
+                                    Ver detalle
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+
+</body>
+
+</html>

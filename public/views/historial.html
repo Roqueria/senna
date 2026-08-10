@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Historial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div id="navbar-dinamica"></div>
+
+    <div class="container py-5">
+
+        <h1 class="mb-4">Mi Historial</h1>
+
+        <!-- TABS -->
+        <ul class="nav nav-tabs mb-4">
+            <li class="nav-item">
+                <a class="nav-link active" href="#" onclick="mostrar('reservas', this); return false;">
+                    Reservas
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="mostrar('torneos', this); return false;">
+                    Torneos
+                </a>
+            </li>
+        </ul>
+
+        <!-- CONTENIDO DINÁMICO -->
+        <div id="contenido-historial"></div>
+
+        <div class="text-center mt-4">
+            <a href="../views/reservas.html" class="btn btn-outline-secondary">
+                Volver a la Reserva
+            </a>
+
+            <a href="../views/index.html" class="btn btn-outline-dark ms-2">
+                Volver al Inicio
+            </a>
+        </div>
+
+    </div>
+
+    <div id="contenedor-footer"></div>
+
+    <script src="../js/footer.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+
+    <!-- Página exclusiva para usuarios logueados -->
+    <script>
+        verificarSesion();
+    </script>
+
+    <script>
+        const badgePorEstado = {
+            Confirmada: 'bg-success',
+            Pendiente: 'bg-warning text-dark',
+            Cancelada: 'bg-danger',
+            Finalizada: 'bg-secondary'
+        };
+
+        function formatearFecha(fechaISO) {
+            return fechaISO.split('-').reverse().join('/');
+        }
+
+        async function cargarReservas() {
+            const cont = document.getElementById("contenido-historial");
+            cont.innerHTML = `<p class="text-muted">Cargando tus reservas...</p>`;
+
+            try {
+                const respuesta = await fetch('http://localhost:3000/api/reservas', {
+                    headers: { ...authHeader() }
+                });
+
+                if (respuesta.status === 401) {
+                    sesionExpirada();
+                    return;
+                }
+
+                const datos = await respuesta.json();
+
+                if (!datos.success) {
+                    cont.innerHTML = `<p class="text-danger">${datos.mensaje}</p>`;
+                    return;
+                }
+
+                const filas = datos.reservas.map((r) => `
+                    <tr>
+                        <td>${r.codigo}</td>
+                        <td>${formatearFecha(r.fecha)}</td>
+                        <td>${r.hora.slice(0, 5)} hs</td>
+                        <td>
+                            <span class="badge ${badgePorEstado[r.estado] || 'bg-secondary'}">
+                                ${r.estado}
+                            </span>
+                        </td>
+                        <td>
+                            ${r.estado === 'Confirmada'
+                        ? `<button class="btn btn-sm btn-outline-danger" onclick="cancelarReserva(${r.idReserva})">Cancelar</button>`
+                        : '-'}
+                        </td>
+                    </tr>
+                `).join('');
+
+                const filasFinal = filas || `
+                    <tr><td colspan="5" class="text-center text-muted">Todavía no hiciste ninguna reserva.</td></tr>
+                `;
+
+                const f = datos.fidelizacion;
+
+                cont.innerHTML = `
+                    <div class="card border-0 shadow">
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Fecha</th>
+                                        <th>Horario</th>
+                                        <th>Estado</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>${filasFinal}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card shadow border-0 mt-4">
+                        <div class="card-body">
+                            <h5 class="text-danger">Programa de Fidelidad</h5>
+                            <p>Reservas acumuladas: <strong>${f.cicloActual} / 3</strong></p>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" style="width: ${(f.cicloActual / 3) * 100}%"></div>
+                            </div>
+                            <small class="text-muted">
+                                ${f.faltanParaDescuento === 0
+                        ? '¡Tu próxima reserva tiene 25% de descuento!'
+                        : `Te ${f.faltanParaDescuento === 1 ? 'falta' : 'faltan'} ${f.faltanParaDescuento} reserva${f.faltanParaDescuento === 1 ? '' : 's'} para obtener un 25% de descuento.`}
+                            </small>
+                        </div>
+                    </div>`;
+            } catch (error) {
+                console.error('Error al cargar el historial:', error);
+                cont.innerHTML = `<p class="text-danger">No se pudo conectar con el servidor.</p>`;
+            }
+        }
+
+        async function cancelarReserva(idReserva) {
+            if (!confirm('¿Seguro que querés cancelar esta reserva? No se reintegra la seña abonada.')) {
+                return;
+            }
+
+            try {
+                const respuesta = await fetch(`http://localhost:3000/api/reservas/${idReserva}/cancelar`, {
+                    method: 'PUT',
+                    headers: { ...authHeader() }
+                });
+
+                if (respuesta.status === 401) {
+                    sesionExpirada();
+                    return;
+                }
+
+                const datos = await respuesta.json();
+
+                if (datos.success) {
+                    cargarReservas();
+                } else {
+                    alert('Error: ' + datos.mensaje);
+                }
+            } catch (error) {
+                console.error('Error al cancelar la reserva:', error);
+                alert('No se pudo conectar con el servidor.');
+            }
+        }
+
+        async function cargarInscripciones() {
+            const cont = document.getElementById("contenido-historial");
+            cont.innerHTML = `<p class="text-muted">Cargando tus inscripciones...</p>`;
+
+            try {
+                const respuesta = await fetch('http://localhost:3000/api/inscripciones', {
+                    headers: { ...authHeader() }
+                });
+
+                if (respuesta.status === 401) {
+                    sesionExpirada();
+                    return;
+                }
+
+                const datos = await respuesta.json();
+
+                if (!datos.success) {
+                    cont.innerHTML = `<p class="text-danger">${datos.mensaje}</p>`;
+                    return;
+                }
+
+                const filas = datos.inscripciones.map((i) => `
+                    <tr>
+                        <td>${i.codigo}</td>
+                        <td>${i.torneoNombre}</td>
+                        <td>${formatearFecha(i.fecha)}</td>
+                        <td>
+                            <span class="badge ${badgePorEstado[i.estado] || 'bg-secondary'}">
+                                ${i.estado}
+                            </span>
+                        </td>
+                        <td>
+                            ${i.estado === 'Confirmada'
+                        ? `<button class="btn btn-sm btn-outline-danger" onclick="cancelarInscripcion(${i.idInscripcion})">Cancelar inscripción</button>`
+                        : '-'}
+                        </td>
+                    </tr>
+                `).join('');
+
+                const filasFinal = filas || `
+                    <tr><td colspan="5" class="text-center text-muted">Todavía no te inscribiste a ningún torneo.</td></tr>
+                `;
+
+                cont.innerHTML = `
+                    <div class="card border-0 shadow">
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Torneo</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${filasFinal}</tbody>
+                            </table>
+                        </div>
+                    </div>`;
+            } catch (error) {
+                console.error('Error al cargar las inscripciones:', error);
+                cont.innerHTML = `<p class="text-danger">No se pudo conectar con el servidor.</p>`;
+            }
+        }
+
+        async function cancelarInscripcion(idInscripcion) {
+            if (!confirm('¿Seguro que querés cancelar esta inscripción? No se reintegra lo abonado.')) {
+                return;
+            }
+
+            try {
+                const respuesta = await fetch(`http://localhost:3000/api/inscripciones/${idInscripcion}/cancelar`, {
+                    method: 'PUT',
+                    headers: { ...authHeader() }
+                });
+
+                if (respuesta.status === 401) {
+                    sesionExpirada();
+                    return;
+                }
+
+                const datos = await respuesta.json();
+
+                if (datos.success) {
+                    cargarInscripciones();
+                } else {
+                    alert('Error: ' + datos.mensaje);
+                }
+            } catch (error) {
+                console.error('Error al cancelar la inscripción:', error);
+                alert('No se pudo conectar con el servidor.');
+            }
+        }
+
+        function mostrar(tipo, elemento) {
+            document.querySelectorAll('.nav-tabs .nav-link').forEach((a) => a.classList.remove('active'));
+            if (elemento) elemento.classList.add('active');
+
+            if (tipo === "reservas") {
+                cargarReservas();
+            } else {
+                cargarInscripciones();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            cargarReservas();
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Check in de Turno - Senna Project</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/style.css">
+
+<body class="bg-light">
+
+    <div id="navbar-dinamica"></div>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="text-center mb-5">
+                    <h2 class="text-uppercase fw-bold text-dark mb-2">Check-In de Clientes</h2>
+                    <p class="text-muted fs-5">Validación de ingreso mediante código de reserva.</p>
+                </div>
+
+                <div class="card shadow-sm border-0 border-top border-danger border-5 mb-4">
+                    <div class="card-body p-4 pt-5">
+                        <form class="row g-3 align-items-end">
+                            <div class="col-md-8">
+                                <label for="codigoReserva" class="form-label fw-bold text-secondary text-uppercase"
+                                    style="font-size: 0.8rem;">Ingrese el código asignado</label>
+                                <input type="text" id="codigoReserva"
+                                    class="form-control form-control-lg bg-light text-uppercase"
+                                    placeholder="Ej: ALQ-042" required>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="button" id="btnBuscar"
+                                    class="btn btn-dark btn-lg fw-bold w-100">BUSCAR</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="tarjetaResultado"
+                    class="card shadow-sm border-0 mb-5 border-start border-success border-5 d-none">
+
+                    <div class="card-header bg-white border-bottom p-3">
+                        <h5 class="mb-0 text-success fw-bold d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-circle-check fs-4"></i> Reserva Encontrada y Válida
+                        </h5>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <div class="row mb-4">
+
+                            <div class="col-md-6 mb-4 mb-md-0 border-end">
+                                <h6 class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.85rem;">Datos del
+                                    Cliente</h6>
+                                <p class="mb-1 fs-4 fw-bold text-dark">Juan Pérez</p>
+                                <p class="mb-0 text-secondary fs-6"><i class="fa-solid fa-id-card me-2"></i>DNI:
+                                    41.234.765</p>
+                            </div>
+
+                            <div class="col-md-6 ps-md-4">
+                                <h6 class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.85rem;">Detalle
+                                    del Turno</h6>
+                                <p class="mb-2 text-dark fw-semibold fs-5"><i
+                                        class="fa-regular fa-clock me-2 text-danger"></i>Hoy - 10:00 hs</p>
+                                <p class="mb-1 text-secondary"><i class="fa-solid fa-flag-checkered me-2"></i>Modalidad:
+                                    <strong>Torneo Dominical</strong>
+                                </p>
+                                <p class="mb-0 text-secondary"><i class="fa-solid fa-hashtag me-2"></i>Código:
+                                    <strong>#TRN-001</strong>
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="d-grid mt-4 pt-3 border-top">
+                            <button class="btn btn-success btn-lg fw-bold py-3">CONFIRMAR ASISTENCIA (CHECK-IN)</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div id="contenedor-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!--Barra-->
+    <script src="../js/footer.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+
+    <script>
+        document.getElementById('btnBuscar').addEventListener('click', function () {
+            // Agarramos lo que el empleado escribió en el input
+            const codigo = document.getElementById('codigoReserva').value;
+
+            // Si escribió algo, mostramos la tarjeta
+            if (codigo.trim() !== "") {
+                document.getElementById('tarjetaResultado').classList.remove('d-none');
+            } else {
+                // Si tocó el botón sin escribir nada, le tiramos un aviso
+                alert("Por favor, ingresá un código de reserva primero.");
+            }
+        });
+    </script>
+</body>
+
+</html>

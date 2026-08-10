@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senna Project</title>
+    <!-- Bootstrap para diseño rápido -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tus estilos propios -->
+    <link rel="stylesheet" href="../styles/style.css">
+    <style>
+        .banner-principal {
+            height: 500px;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('https://www.mundokart.com.ar/wp-content/uploads/2019/12/monster-energy-mundo-kart-envento-empresarial-karting-09.jpg') center/cover;
+            border-radius: 5px;
+        }
+
+        .banner-secundario-1 {
+            height: 240px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://curva1kart.com.ar/noticias/wp-content/uploads/2026/05/lote_C1K_2503.jpg') center/cover;
+            border-radius: 5px;
+        }
+
+        .banner-secundario-2 {
+            height: 240px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://curva1kart.com.ar/noticias/wp-content/uploads/2026/05/IMG_1862.jpg') center/cover;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <div id="navbar-dinamica"></div>
+
+    <!-- SECCIÓN BANNERS -->
+    <div class="container mt-5 mb-5 pt-3">
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div
+                    class="banner-principal d-flex flex-column justify-content-center align-items-center text-white text-center p-4 shadow-sm">
+                    <h5 class="fst-italic mb-2">¡Reservá ahora tu lugar!</h5>
+                    <h1 class="display-4 fw-bold text-uppercase mb-4">Alquiler de Karting</h1>
+                    <a href="../views/reservas.html" class="btn btn-danger btn-lg fw-bold px-4 py-2">RESERVAR AHORA</a>
+                    <h6 class="fst-italic mt-4 mb-2">Lunes a Domingo de 9hs a 21hs</h6>
+                </div>
+            </div>
+
+            <div class="col-lg-4 d-flex flex-column gap-3">
+                <div
+                    class="banner-secundario-1 d-flex flex-column justify-content-center align-items-center text-white text-center p-3 shadow-sm">
+                    <h5 class="fst-italic mb-1">Competí con nosotros</h5>
+                    <h3 class="fw-bold text-uppercase mb-3">Torneos</h3>
+                    <a href="/views/torneo.html" class="btn btn-danger fw-bold px-3">INSCRIPCIÓN</a>
+                </div>
+
+                <div
+                    class="banner-secundario-2 d-flex flex-column justify-content-center align-items-center text-white text-center p-3 shadow-sm">
+                    <h5 class="fst-italic mb-1">Traé tu unidad</h5>
+                    <h3 class="fw-bold text-uppercase mb-3">Reglas</h3>
+                    <a href="/views/reglas.html" class="btn btn-danger fw-bold px-3">VER REGLAMENTO</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN INSTRUCTORES (CORREGIDA) -->
+    <div class="container mb-5">
+        <div class="bg-white shadow-sm rounded p-4 border-start border-danger border-5">
+            <div class="text-center mb-5">
+                <h2 class="text-uppercase fw-bold text-dark mb-3">Nuestros Instructores</h2>
+                <p class="text-muted">Aprende de los mejores para dominar la pista y bajar tus tiempos.</p>
+            </div>
+
+            <div class="row text-center g-4 justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100 d-flex flex-column">
+                        <img src="../img/max.png" class="card-img-top rounded-top p-3" alt="Ayrton Nicolía"
+                            style="height: 280px; object-fit: contain;">
+                        <div class="card-body mt-auto">
+                            <h5 class="card-title fw-bold mb-1">Ayrton Nicolía</h5>
+                            <p class="text-danger fw-semibold mb-0">Piloto Profesional</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100 d-flex flex-column">
+                        <img src="../img/pingp.png" class="card-img-top rounded-top p-3" alt="Sofía Herrera"
+                            style="height: 280px; object-fit: contain;">
+                        <div class="card-body mt-auto">
+                            <h5 class="card-title fw-bold mb-1">Sofía Herrera</h5>
+                            <p class="text-danger fw-semibold mb-0">Piloto Profesional</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100 d-flex flex-column">
+                        <img src="../img/kimi.png" class="card-img-top rounded-top p-3" alt="Javier Torres"
+                            style="height: 280px; object-fit: contain;">
+                        <div class="card-body mt-auto">
+                            <h5 class="card-title fw-bold mb-1">Javier Torres</h5>
+                            <p class="text-danger fw-semibold mb-0">Piloto Profesional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN TRAZADO -->
+    <div class="container mb-5 pt-4">
+        <div class="row align-items-center bg-white shadow-sm rounded p-4 border-start border-danger border-5">
+            <div class="col-lg-6">
+                <h2 class="fw-bold text-uppercase mb-3">Conocé Nuestro Trazado</h2>
+                <p class="text-muted fs-5">
+                    Un circuito diseñado para ofrecer la máxima exigencia técnica y seguridad. Nuestro trazado pone a
+                    prueba tanto la habilidad del piloto como la puesta a punto de las unidades.
+                </p>
+
+                <ul class="list-unstyled mt-4">
+                    <li class="mb-3">
+                        <img src="../img/largada.png" alt="Karting" width="24" height="24" class="me-2">
+                        <strong>Capacidad Operativa:</strong> Límite estricto de 10 unidades rodando en simultáneo para
+                        garantizar sobrepasos seguros.
+                    </li>
+                    <li class="mb-3">
+                        <img src="../img/mecanico.png" alt="Karting" width="24" height="24" class="me-2">
+                        <strong>Zona de Boxes:</strong> Área de pits equipada para intervenciones rápidas y
+                        mantenimiento certificado entre tandas.
+                    </li>
+                    <li class="mb-3">
+                        <img src="../img/pista-de-carreras.png" alt="Karting" width="24" height="24" class="me-2">
+                        <strong>Longitud y Trazado:</strong> 950 metros de asfalto de alta adherencia con 12 curvas de
+                        distinta complejidad.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                <img src="https://curva1kart.com.ar/noticias/wp-content/uploads/2019/11/Kartodromo-de-Santiago-del-Estero-iluminacion.jpg"
+                    alt="Vista aérea de la pista" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- esto es para poner el footer-->
+    <div id="contenedor-footer"></div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/navbar.js"></script>
+</body>
+
+</html>

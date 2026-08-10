@@ -1,0 +1,92 @@
+/* Nueva Paleta: Negro, Gris Oscuro y Rojo */
+:root {
+    --senna-bg: #121212;
+    /* Fondo principal negro/muy oscuro */
+    --senna-card: #1e1e1e;
+    /* Gris oscuro para las tarjetas */
+    --senna-red: #c0282e;
+    /* Tu rojo destacado */
+    --senna-text: #f5f5f5;
+    /* Texto casi blanco para que resalte */
+    --senna-border: #333333;
+    /* Gris medio para bordes tenues */
+}
+
+/* Fondo principal */
+body {
+    background-color: var(--senna-bg) !important;
+    color: var(--senna-text) !important;
+}
+
+/* Tarjetas del formulario */
+.card-senna {
+    background-color: var(--senna-card) !important;
+    border: 1px solid var(--senna-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    /* Sombra más pronunciada para fondo oscuro */
+}
+
+/* Personalización de los inputs (cajas de texto) para que combinen con el gris */
+.card-senna .form-control {
+    background-color: #2a2a2a;
+    border: 1px solid var(--senna-border);
+    color: var(--senna-text);
+}
+
+/* Cuando haces clic en la caja de texto, el borde se pone rojo */
+.card-senna .form-control:focus {
+    background-color: #333333;
+    border-color: var(--senna-red);
+    color: var(--senna-text);
+    box-shadow: 0 0 0 0.25rem rgba(192, 40, 46, 0.25);
+}
+
+.card-senna .form-label {
+    color: #cccccc;
+}
+
+/* Botón principal rojo */
+.btn-senna-red {
+    background-color: var(--senna-red);
+    color: #ffffff;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-senna-red:hover {
+    background-color: #9c1f24;
+    color: #ffffff;
+}
+
+/* Textos destacados en rojo */
+.text-senna-red {
+    color: var(--senna-red) !important;
+}
+
+/* Ajuste para que los textos secundarios no se pierdan en el fondo negro */
+.text-muted {
+    color: #999999 !important;
+}
+
+.form-control::placeholder {
+    color: rgb(255, 255, 255);
+    /* Cambiar 'white' por el color deseado */
+    opacity: 1;
+    /* Importante para Firefox, ya que su opacidad predeterminada es 0.7 */
+}
+
+.logo-senna {
+    height: 60px;
+    /* Un tamaño un poco más elegante para la barra */
+    width: auto;
+    /* Esto hace que el ancho se acomode solo y no deforme el casco */
+    object-fit: contain;
+    /* Asegura que la imagen mantenga su nitidez */
+    transition: transform 0.3s ease;
+    /* Un toque extra: prepara la imagen para una animación */
+}
+
+/* Efecto hover: el logo hace un pequeño zoom al pasar el mouse (da sensación de velocidad) */
+.logo-senna:hover {
+    transform: scale(1.05);
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Kart</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+    <div id="navbar-dinamica"></div>
+
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1>Kart #03</h1>
+
+            <a href="kartings.html" class="btn btn-outline-dark">
+                Volver
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- INFORMACIÓN GENERAL -->
+
+            <div class="col-lg-4">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-header bg-dark text-white">
+                        Información General
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+                            <strong>Número:</strong> K03
+                        </p>
+
+                        <p>
+                            <strong>Modelo:</strong> Sodikart RT10
+                        </p>
+
+                        <p>
+                            <strong>Motor:</strong> 150cc
+                        </p>
+
+                        <p>
+                            <strong>Cantidad de vueltas:</strong> 20
+                        </p>
+
+                        <p>
+                            <strong>Piloto asignado:</strong> -
+                        </p>
+
+                        <p>
+                            <strong>Estado:</strong>
+
+                            <span class="badge bg-warning text-dark">
+                                Mantenimiento
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CAMBIAR ESTADO -->
+
+                <div class="card shadow border-0 mt-4">
+
+                    <div class="card-header bg-danger text-white">
+                        Cambiar Estado
+                    </div>
+
+                    <div class="card-body">
+
+                        <select class="form-select mb-3">
+
+                            <option>Disponible</option>
+                            <option selected>Mantenimiento</option>
+                            <option>Fuera de servicio</option>
+
+                        </select>
+
+                        <button class="btn btn-danger w-100">
+                            Guardar Estado
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RESERVAS Y FALLAS -->
+
+            <div class="col-lg-8">
+
+                <!-- RESERVAS -->
+
+                <div class="card shadow border-0 mb-4">
+
+                    <div class="card-header bg-primary text-white">
+                        Próximas Reservas
+                    </div>
+
+                    <div class="card-body">
+
+                        <table class="table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Horario</th>
+                                    <th>Cliente</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>20/06/2026</td>
+                                    <td>15:00 hs</td>
+                                    <td>Juan Pérez</td>
+                                </tr>
+
+                                <tr>
+                                    <td>20/06/2026</td>
+                                    <td>18:00 hs</td>
+                                    <td>Ana Gómez</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- REGISTRAR FALLA -->
+
+                <div class="card shadow border-0 mb-4">
+
+                    <div class="card-header bg-warning">
+                        Registrar Nueva Falla
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Vueltas Dadas:
+                            </label>
+
+                            <textarea class="form-control" rows="1" placeholder="Ej: 4 vueltas antes de la falla...">
+                        </textarea>
+
+                            <label class="form-label">
+                                Observación
+                            </label>
+
+                            <textarea class="form-control" rows="3"
+                                placeholder="Ej: Falla en frenos, pérdida de potencia, rotura de cadena...">
+                        </textarea>
+
+                        </div>
+
+                        <button class="btn btn-warning">
+                            Registrar Falla
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- HISTORIAL -->
+
+                <div class="card shadow border-0">
+
+                    <div class="card-header bg-secondary text-white">
+                        Historial de Fallas
+                    </div>
+
+                    <div class="card-body">
+
+                        <table class="table table-hover">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Observación</th>
+                                    <th>Estado</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>12/06/2026</td>
+                                    <td>Falla en frenos</td>
+                                    <td>
+                                        <span class="badge bg-warning text-dark">
+                                            Reparado
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>02/06/2026</td>
+                                    <td>Cambio de neumáticos</td>
+                                    <td>
+                                        <span class="badge bg-success">
+                                            Resuelto
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>20/05/2026</td>
+                                    <td>Problema de dirección</td>
+                                    <td>
+                                        <span class="badge bg-success">
+                                            Resuelto
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOTONES SOLO ADMIN -->
+
+        <div class="mt-4 d-flex gap-2">
+
+            <button id="btnEditar" class="btn btn-primary">
+                Editar Kart
+            </button>
+
+            <button id="btnEliminar" class="btn btn-danger">
+                Eliminar Kart
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+
+    <script>
+
+        const usuario = obtenerUsuario();
+
+        if (usuario && usuario.rol !== "admin") {
+            document.getElementById("btnEditar").style.display = "none";
+            document.getElementById("btnEliminar").style.display = "none";
+        }
+
+    </script>
+    <script>
+        console.log(obtenerUsuario());
+    </script>
+</body>
+
+</html>

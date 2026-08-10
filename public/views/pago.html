@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago - Senna Project</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+
+<body class="bg-light">
+    <div id="navbar-dinamica"></div>
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card shadow border-0">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4">Confirmar Pago</h2>
+
+                        <div class="alert alert-info">
+                            Reserva de Karting - Turno Pendiente
+                        </div>
+
+                        <!-- Acá inyectamos los precios dinámicos desde JS -->
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Total del Servicio:</span>
+                            <strong id="monto-total">$0</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-4 text-danger">
+                            <span>Seña a abonar (50%):</span>
+                            <strong id="monto-sena">$0</strong>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="mb-3">Método de Pago </h5>
+
+                        <!-- Cambiamos el link por un FORMULARIO real -->
+                        <form id="form-simulador-pago">
+                            <div class="mb-3">
+                                <label class="form-label">Número de Tarjeta</label>
+                                <input type="text" id="input-tarjeta" class="form-control"
+                                    placeholder="1234 5678 9101 1121" maxlength="19" required>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <label class="form-label">Vencimiento</label>
+                                    <input type="text" id="input-vencimiento" class="form-control" placeholder="MM/AA"
+                                        maxlength="5" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">CVV</label>
+                                    <input type="text" id="input-cvv" class="form-control" placeholder="123"
+                                        maxlength="4" required>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" id="btn-pagar" class="btn btn-danger btn-lg">
+                                    Pagar y Confirmar Reserva
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4 mb-5">
+        <a href="./reservas.html" class="btn btn-outline-secondary">Volver a la Reserva</a>
+        <a href="./index.html" class="btn btn-outline-dark ms-2">Volver al Inicio</a>
+    </div>
+
+    <script src="../js/footer.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+    <!-- Agregamos el script que va a manejar la lógica de esta pantalla -->
+    <script src="../js/pago.js"></script>
+</body>
+
+</html>
